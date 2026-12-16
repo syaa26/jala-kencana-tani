@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko Jala Kencana Tani – Pupuk, Obat Sawah & Kebutuhan Tani</title>
+<meta name="description" content="Toko Jala Kencana Tani menjual pupuk, pestisida, herbisida, benih, dan alat pertanian. Pesan mudah lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#beranda">Jala Kencana Tani</a>
+  <nav>
+    <a href="#promo">Promo</a>
+    <a href="#produk">Produk</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+  <button class="cart-btn" id="openCart" aria-label="Buka keranjang">Keranjang <span id="cartCount">0</span></button>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="hero-text">
+    <h1>Padi sehat, panen kencana.</h1>
+    <p>Pupuk, obat sawah, benih, dan alat tani lengkap dari toko tani kepercayaan Anda. Pilih produk, kirim pesanan lewat WhatsApp, kami siapkan.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#produk">Lihat produk</a>
+      <a class="btn ghost" data-wa href="#" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+    </div>
+  </div>
+  <ul class="hero-facts">
+    <li><strong>Stok lengkap</strong>Pupuk subsidi dan non-subsidi</li>
+    <li><strong>Harga tani</strong>Harga lebih murah untuk pembelian grosir</li>
+    <li><strong>Konsultasi gratis</strong>Tanya dosis dan cara pakai</li>
+  </ul>
+</section>
+
+<section class="promo" id="promo">
+  <h2>Promo bulan ini</h2>
+  <div class="promo-grid" id="promoGrid"></div>
+</section>
+
+<section class="catalog" id="produk">
+  <h2>Produk kami</h2>
+  <div class="tools">
+    <input type="search" id="search" placeholder="Cari produk, misalnya urea" aria-label="Cari produk">
+    <div class="chips" id="chips" role="group" aria-label="Kategori"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Produk tidak ditemukan. Coba kata kunci lain atau pilih kategori Semua.</p>
+</section>
+
+<section class="contact" id="kontak">
+  <div>
+    <h2>Kunjungi toko kami</h2>
+    <p id="addr"></p>
+    <p id="hours"></p>
+    <a class="btn" data-wa href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </div>
+  <div class="tips">
+    <h3>Tips aman memakai obat tani</h3>
+    <p>Baca label dosis sebelum menyemprot, pakai masker dan sarung tangan, dan jangan menyemprot saat angin kencang. Bingung memilih? Tanyakan ke kami.</p>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="year"></span> Toko Jala Kencana Tani. Semua hak dilindungi.</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Keranjang belanja" aria-hidden="true">
+  <div class="drawer-head"><h3>Keranjang</h3><button id="closeCart" aria-label="Tutup keranjang">Tutup</button></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <label for="buyer">Nama pemesan</label>
+    <input id="buyer" placeholder="Nama Anda">
+    <label for="note">Alamat / catatan</label>
+    <textarea id="note" rows="2" placeholder="Alamat pengantaran atau ambil di toko"></textarea>
+    <div class="total"><span>Total</span><strong id="total">Rp0</strong></div>
+    <button class="btn full" id="checkout">Pesan via WhatsApp</button>
+  </div>
+</aside>
+<script src="config.js"></script>
+<script src="utils.js"></script>
+<script src="cart.js"></script>
+<script src="render.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
