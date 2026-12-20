@@ -60,6 +60,56 @@ function bukaForm(id) {
   el("dlg").showModal();
 }
 
+let fotoBaru = null; // null = tidak diubah, "" = dihapus, teks = foto baru
+
+function kecilkanGambar(file, sisiMax = 400, kualitas = 0.7) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const skala = Math.min(1, sisiMax / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * skala);
+      c.height = Math.round(img.height * skala);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", kualitas));
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function tampilPratinjau(src) {
+  el("fPratinjau").src = src || "";
+  el("fPratinjau").hidden = !src;
+  el("hapusFoto").hidden = !src;
+}
+
+/* Panggil setiap kali form dibuka: aturFotoForm(null) untuk produk baru, aturFotoForm(produk) untuk edit */
+function aturFotoForm(p) {
+  fotoBaru = null;
+  el("fFoto").value = "";
+  tampilPratinjau(p && p.foto ? p.foto : "");
+}
+
+el("fFoto").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    fotoBaru = await kecilkanGambar(file);
+    tampilPratinjau(fotoBaru);
+  } catch {
+    alert("Foto tidak bisa dibaca, coba foto lain.");
+  }
+});
+
+el("hapusFoto").addEventListener("click", () => {
+  fotoBaru = "";
+  el("fFoto").value = "";
+  tampilPratinjau("");
+});
+
 async function simpanProduk(e) {
   e.preventDefault();
   const id = el("fId").value;
@@ -73,6 +123,9 @@ async function simpanProduk(e) {
     deskripsi: el("fDeskripsi").value.trim(),
     hargaPromo: promo ? Number(promo) : firebase.firestore.FieldValue.delete(),
   };
+  if (fotoBaru !== null) {
+  data.foto = fotoBaru || firebase.firestore.FieldValue.delete();
+  }
   try {
     await koleksi.doc(id || undefined).set(data, { merge: true });
     el("dlg").close();
