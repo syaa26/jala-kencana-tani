@@ -5,6 +5,9 @@ form label { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 7
 form input, form textarea { margin-top: 4px; }
 .galat { min-height: 1.4em; color: #b3261e; }
 .aksi { display: flex; gap: 10px; margin-bottom: 16px; }
+.judul-login-admin {
+  text-align: center;
+}
 
 .baris {
   display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
