@@ -12,7 +12,7 @@ function renderPromo() {
     .map(
       (p) => `
       <div class="promo-card reveal">
-        <span class="ico" aria-hidden="true">${p.ikon}</span>
+        <span class="ico" aria-hidden="true">${gambarProduk(p)}</span>
         <div>
           <b>${p.nama}</b><br>
           <s>${formatRupiah(p.harga)}</s> <strong>${formatRupiah(p.hargaPromo)}</strong><br>
@@ -39,7 +39,7 @@ function renderProduk(daftar) {
     .map(
       (p) => `
       <article class="card reveal">
-        <div class="thumb" aria-hidden="true"><span>${p.ikon}</span></div>
+        <div class="thumb" aria-hidden="true">${gambarProduk(p)}</div>
         <div class="card-body">
           <span class="cat">${p.kategori}${labelStok(p)}</span>
           <h3>${p.nama}</h3>
