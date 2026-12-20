@@ -48,6 +48,12 @@
     </div>
     <label for="fPromo">Harga promo (kosongkan jika tidak promo)</label><input id="fPromo" type="number" min="0">
     <label for="fDeskripsi">Deskripsi</label><textarea id="fDeskripsi" rows="2"></textarea>
+    <label for="fFoto">Foto produk (dari galeri)</label>
+    <input id="fFoto" type="file" accept="image/*">
+    <div class="foto-wrap">
+      <img id="fPratinjau" alt="Pratinjau foto" hidden>
+      <button class="chip" type="button" id="hapusFoto" hidden>Hapus foto</button>
+    </div>
     <datalist id="daftarKategori"><option>Pupuk<option>Obat Sawah<option>Benih<option>Alat Tani</datalist>
     <div class="aksi" style="margin-top:16px">
       <button class="btn" type="submit">Simpan</button>
