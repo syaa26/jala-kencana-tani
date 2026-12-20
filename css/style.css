@@ -404,3 +404,10 @@ footer {
    height: 100%;
    object-fit: cover;
 }
+
+.logo-login {
+  width: 88px;
+  height: 88px;
+  display: block;
+  margin: 0 auto 12px;
+}
