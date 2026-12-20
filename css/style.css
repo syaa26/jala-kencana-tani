@@ -390,3 +390,17 @@ footer {
   font-size: 1.2rem;
   cursor: pointer;
 }
+
+.card .thumb {
+   position: relative;
+   height: 160px;
+   overflow: hidden;
+}
+
+.card .thumb img {
+   position: absolute;
+   inset: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
