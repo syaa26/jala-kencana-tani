@@ -9,6 +9,7 @@ const TOKO = {
   // Contoh: 0812-3456-7890 ditulis "6281234567890"
   whatsapp: "6281332270513",
   alamat: "Jl. Utara Ps. Desa Sokosari No.RT.02/02, Soko, Sokosari, Kec. Soko, Kabupaten Tuban, Jawa Timur 62372",
+  peta: https://maps.app.goo.gl/hfJu8Qw6c3DhJmAG8,
   jamBuka: "Buka setiap hari, 06.30 – 16.30 WIB",
 };
 
