@@ -1,4 +1,9 @@
 /* render.js – Menampilkan data ke halaman (HTML) */
+function gambarProduk(p) {
+  return p.foto
+    ? `<img src="${p.foto}" alt="" loading="lazy">`
+    : `<span>${p.ikon}</span>`;
+}
 
 function renderPromo() {
   const promo = PRODUK.filter((p) => p.hargaPromo);
