@@ -9,7 +9,7 @@ const TOKO = {
   // Contoh: 0812-3456-7890 ditulis "6281234567890"
   whatsapp: "6282139127662",
   alamat: "Sokosari - Soko - Tuban",
-  jamBuka: "Buka setiap hari, 07.00 – 17.00 WIB",
+  jamBuka: "Buka setiap hari, 06.30 – 16.30 WIB",
 };
 
 /* Isi `hargaPromo` jika produk sedang diskon; hapus barisnya jika tidak. */
