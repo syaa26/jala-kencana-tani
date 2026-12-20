@@ -233,7 +233,7 @@ section h2 {
 .thumb {
   display: grid;
   place-items: center;
-  height: 130px;
+  height: 160px;
   font-size: 3.6rem;
   background: var(--emas-muda);
 }
