@@ -10,7 +10,7 @@ const TOKO = {
   whatsapp: "6281332270513",
   alamat: "Jl. Utara Ps. Desa Sokosari No.RT.02/02, Soko, Sokosari, Kec. Soko, Kabupaten Tuban, Jawa Timur 62372",
   peta: "https://maps.app.goo.gl/hfJu8Qw6c3DhJmAG8",
-  jamBuka: "Buka setiap hari, 06.30 – 16.30 WIB",
+  jamBuka: "Buka setiap hari, 06.30 – 16.31 WIB",
 };
 
 /* Isi `hargaPromo` jika produk sedang diskon; hapus barisnya jika tidak. */
