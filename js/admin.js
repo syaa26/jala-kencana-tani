@@ -163,3 +163,10 @@ el("daftar").addEventListener("click", (e) => {
 });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+const inputSandi = document.getElementById("sandi"); // ganti dengan id input sandimu
+const tombolMata = document.getElementById("lihatSandi");
+tombolMata.addEventListener("click", () => {
+  const tampil = inputSandi.type === "password";
+  inputSandi.type = tampil ? "text" : "password";
+  tombolMata.textContent = tampil ? "🙈" : "👁";
+});

@@ -20,7 +20,11 @@
     <h2>Masuk admin</h2>
     <form id="formLogin">
       <label for="email">Email</label><input id="email" type="email" required autocomplete="username">
-      <label for="sandi">Kata sandi</label><input id="sandi" type="password" required autocomplete="current-password">
+      <label for="sandi">Kata sandi</label>
+      <div class="kolom-sandi">
+        <input id="sandi" type="password" required autocomplete="current-password">
+        <button type="button" id="lihatSandi" aria-label="Lihat kata sandi">👁</button>
+      </div>
       <p id="pesanLogin" class="galat"></p>
       <button class="btn full" type="submit">Masuk</button>
     </form>
