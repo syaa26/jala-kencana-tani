@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /produk/{id} {
+      allow read: if true;  // semua pengunjung boleh melihat produk
+      // Hanya akun admin Anda yang boleh mengubah (ganti emailnya)
+      allow write: if request.auth != null
+                   && request.auth.token.email == "sya26102006@gmail.com";
+    }
+  }
+}

@@ -1,0 +1,75 @@
+/* ==========================================================
+   animasi.css – Semua animasi & efek hover
+   ========================================================== */
+
+@keyframes naik   { from { opacity: 0; transform: translateY(30px); } }
+@keyframes geser  { from { opacity: 0; transform: translateX(40px); } }
+@keyframes melayang { 50% { transform: translateY(-28px) rotate(12deg); } }
+@keyframes membal { 40% { transform: scale(1.2); } 70% { transform: scale(0.95); } }
+
+/* Muncul saat di-scroll */
+.reveal:not(.tampil) { opacity: 0; }
+.reveal.tampil { animation: naik 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.grid .card:nth-child(3n + 2) { animation-delay: 0.1s; }
+.grid .card:nth-child(3n + 3) { animation-delay: 0.2s; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; }
+.hero > *:not(.butir) { position: relative; z-index: 1; }
+.butir { position: absolute; inset: 0; pointer-events: none; }
+.butir span { position: absolute; font-size: 2.2rem; opacity: 0.22; animation: melayang 9s ease-in-out infinite; }
+.butir span:nth-child(1) { left: 5%;  top: 12%; }
+.butir span:nth-child(2) { left: 28%; top: 70%; animation-delay: -2s; }
+.butir span:nth-child(3) { left: 48%; top: 10%; animation-delay: -4s; }
+.butir span:nth-child(4) { left: 66%; top: 74%; animation-delay: -6s; }
+.butir span:nth-child(5) { left: 84%; top: 14%; animation-delay: -3s; }
+.butir span:nth-child(6) { left: 92%; top: 60%; animation-delay: -5s; }
+
+.hero-text h1, .hero-text p, .hero-cta { animation: naik 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+.hero-text p   { animation-delay: 0.15s; }
+.hero-cta      { animation-delay: 0.3s; }
+.hero-facts li { animation: geser 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; transition: transform 0.3s, background 0.3s; }
+.hero-facts li:nth-child(2) { animation-delay: 0.15s; }
+.hero-facts li:nth-child(3) { animation-delay: 0.3s; }
+.hero-facts li:hover { transform: translateX(-8px); background: rgba(255, 255, 255, 0.2); }
+
+/* Menu: garis bawah meluncur */
+.top nav a { position: relative; }
+.top nav a::after {
+  content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 2px;
+  background: var(--emas); transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.top nav a:hover::after { transform: scaleX(1); }
+
+/* Tombol: terangkat + kilau menyapu */
+.btn, .chip, .cart-btn { position: relative; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s; }
+.btn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn:hover::after { transform: translateX(120%); transition: transform 0.7s; }
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(224, 162, 27, 0.5); }
+.card .btn:hover { box-shadow: 0 10px 22px rgba(29, 74, 42, 0.4); }
+.btn.ghost:hover { color: var(--hijau-tua); background: var(--putih); box-shadow: 0 10px 22px rgba(255, 255, 255, 0.25); }
+.btn:active, .chip:active { transform: translateY(0) scale(0.96); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; filter: none; }
+.btn:disabled::after { display: none; }
+.chip:hover { transform: translateY(-3px); color: var(--teks); background: var(--emas); border-color: var(--emas); box-shadow: 0 6px 14px rgba(224, 162, 27, 0.4); }
+.cart-btn:hover { transform: scale(1.06); }
+.bump { animation: membal 0.45s; }
+
+/* Kartu produk */
+.card { transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+.card:hover { transform: translateY(-9px); border-color: var(--emas); box-shadow: 0 20px 34px rgba(29, 74, 42, 0.2); }
+.thumb span { display: inline-block; transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.card:hover .thumb span { transform: scale(1.3) rotate(-10deg); }
+.promo-card { transition: transform 0.3s, box-shadow 0.3s; }
+.promo-card:hover { transform: rotate(-1.5deg) translateY(-5px); box-shadow: 0 14px 26px rgba(224, 162, 27, 0.35); }
+.menipis { color: #b85c00; }
+.habis { color: #b3261e; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; }
+  .reveal:not(.tampil) { opacity: 1; }
+}

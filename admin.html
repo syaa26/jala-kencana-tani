@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin – Jala Kencana Tani</title>
+<meta name="theme-color" content="#1d4a2a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+<header class="top">
+  <span class="brand">Admin Toko</span>
+  <button class="chip" id="keluar" hidden>Keluar</button>
+</header>
+<main>
+  <section id="panelLogin" class="kartu">
+    <h2>Masuk admin</h2>
+    <form id="formLogin">
+      <label for="email">Email</label><input id="email" type="email" required autocomplete="username">
+      <label for="sandi">Kata sandi</label><input id="sandi" type="password" required autocomplete="current-password">
+      <p id="pesanLogin" class="galat"></p>
+      <button class="btn full" type="submit">Masuk</button>
+    </form>
+  </section>
+
+  <section id="panelAdmin" hidden>
+    <div class="aksi">
+      <button class="btn" id="btnTambah">+ Produk baru</button>
+      <button class="chip" id="btnContoh">Isi data contoh</button>
+    </div>
+    <div id="daftar"></div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form id="formProduk" method="dialog">
+    <h3 id="judulForm">Produk</h3>
+    <input type="hidden" id="fId">
+    <label for="fNama">Nama produk</label><input id="fNama" required>
+    <div class="dua">
+      <div><label for="fKategori">Kategori</label><input id="fKategori" list="daftarKategori" required></div>
+      <div><label for="fIkon">Ikon (emoji)</label><input id="fIkon" value="📦"></div>
+      <div><label for="fHarga">Harga (Rp)</label><input id="fHarga" type="number" min="0" required></div>
+      <div><label for="fStok">Stok</label><input id="fStok" type="number" min="0" required></div>
+    </div>
+    <label for="fPromo">Harga promo (kosongkan jika tidak promo)</label><input id="fPromo" type="number" min="0">
+    <label for="fDeskripsi">Deskripsi</label><textarea id="fDeskripsi" rows="2"></textarea>
+    <datalist id="daftarKategori"><option>Pupuk<option>Obat Sawah<option>Benih<option>Alat Tani</datalist>
+    <div class="aksi" style="margin-top:16px">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="chip" type="button" id="batalForm">Batal</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

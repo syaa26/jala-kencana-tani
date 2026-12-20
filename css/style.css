@@ -1,0 +1,344 @@
+/* ==========================================================
+   style.css – Toko Jala Kencana Tani
+   Daftar isi: 1 Variabel · 2 Dasar · 3 Header · 4 Hero · 5 Tombol
+               6 Section · 7 Promo · 8 Katalog · 9 Kontak
+               10 Keranjang · 11 Responsif
+   ========================================================== */
+
+/* 1. Variabel warna */
+:root {
+  --hijau-tua: #1d4a2a;
+  --hijau: #2f6b3f;
+  --emas: #e0a21b;
+  --emas-muda: #fbefc9;
+  --latar: #f4f7ee;
+  --teks: #1c2a20;
+  --teks-redup: #5b6b5f;
+  --garis: #d9e2cf;
+  --putih: #fff;
+}
+
+/* 2. Dasar */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--teks);
+  background: var(--latar);
+}
+
+h1, h2, h3, .brand {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.15;
+}
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--emas);
+  outline-offset: 2px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  background: var(--putih);
+  border: 1.5px solid var(--garis);
+  border-radius: 8px;
+}
+
+/* 3. Header */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 5vw;
+  color: var(--putih);
+  background: var(--hijau-tua);
+}
+
+.brand {
+  margin-right: auto;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.top nav { display: flex; gap: 18px; }
+.top nav a { font-weight: 600; text-decoration: none; }
+.top nav a:hover { color: var(--emas); }
+
+.cart-btn {
+  padding: 8px 16px;
+  font: 700 0.95rem inherit;
+  color: var(--teks);
+  background: var(--emas);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.cart-btn span {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--putih);
+  background: var(--teks);
+  border-radius: 999px;
+}
+
+/* 4. Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 72px 5vw;
+  color: var(--putih);
+  /* Garis-garis miring seperti petakan sawah */
+  background: repeating-linear-gradient(100deg, var(--hijau-tua) 0 46px, #245733 46px 92px);
+}
+
+.hero h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 800;
+}
+
+.hero p {
+  max-width: 52ch;
+  margin: 0 0 26px;
+  font-size: 1.1rem;
+  color: #e6efe0;
+}
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero-facts {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.1);
+  border-left: 5px solid var(--emas);
+  border-radius: 6px;
+}
+
+.hero-facts strong {
+  display: block;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1.15rem;
+}
+
+/* 5. Tombol */
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  font: 700 1rem inherit;
+  color: var(--teks);
+  text-decoration: none;
+  background: var(--emas);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:hover { filter: brightness(1.06); }
+.btn.ghost { color: var(--putih); background: transparent; border: 2px solid var(--putih); }
+.btn.full { width: 100%; }
+
+.chip {
+  padding: 8px 16px;
+  font: 700 0.9rem inherit;
+  color: var(--hijau-tua);
+  background: var(--putih);
+  border: 1.5px solid var(--hijau);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] { color: var(--putih); background: var(--hijau-tua); }
+
+/* 6. Section umum */
+section { padding: 56px 5vw; }
+
+section h2 {
+  margin-bottom: 22px;
+  font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+  color: var(--hijau-tua);
+}
+
+/* 7. Promo */
+.promo { background: var(--emas-muda); }
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.promo-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--putih);
+  border: 2px dashed var(--emas);
+  border-radius: 10px;
+}
+
+.promo-card .ico { font-size: 2.4rem; }
+.promo-card b { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.1rem; }
+.promo-card s { color: var(--teks-redup); }
+
+/* 8. Katalog */
+.tools { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+.tools input { max-width: 340px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+}
+
+.thumb {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  font-size: 3.6rem;
+  background: var(--emas-muda);
+}
+
+.card-body { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 16px; }
+.card .cat { font-size: 0.82rem; font-weight: 700; color: var(--hijau); }
+.card h3 { font-size: 1.1rem; }
+.card p { flex: 1; margin: 0; font-size: 0.92rem; color: var(--teks-redup); }
+.card .btn { width: 100%; margin-top: 8px; color: var(--putih); background: var(--hijau-tua); }
+
+.price { font-size: 1.15rem; font-weight: 800; }
+.price s { margin-left: 6px; font-size: 0.9rem; font-weight: 400; color: var(--teks-redup); }
+.empty { color: var(--teks-redup); }
+
+/* 9. Kontak & footer */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  background: var(--putih);
+  border-top: 1px solid var(--garis);
+}
+
+.contact p { margin: 0 0 10px; }
+.tips { padding: 24px; background: var(--latar); border-radius: 12px; }
+.tips h3 { margin-bottom: 8px; color: var(--hijau-tua); }
+
+footer {
+  padding: 22px;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #cfe0c9;
+  background: var(--hijau-tua);
+}
+
+/* 10. Keranjang (drawer) */
+.overlay { position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, 0.45); }
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  height: 100%;
+  background: var(--putih);
+  transform: translateX(100%);
+  transition: transform 0.25s;
+}
+
+.drawer.open { transform: none; }
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--garis);
+}
+
+.drawer-head button {
+  font: 700 1rem inherit;
+  color: var(--hijau-tua);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.cart-items { flex: 1; padding: 12px 20px; overflow: auto; }
+
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--garis);
+}
+
+.qty { display: flex; align-items: center; gap: 8px; }
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  font-weight: 700;
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cart-row .del { font: inherit; font-size: 0.85rem; color: #a33; text-align: left; background: none; border: 0; cursor: pointer; }
+
+.drawer-foot { display: grid; gap: 6px; padding: 16px 20px; border-top: 1px solid var(--garis); }
+.drawer-foot label { font-size: 0.9rem; font-weight: 700; }
+.total { display: flex; justify-content: space-between; margin: 8px 0; font-size: 1.2rem; }
+
+/* 11. Responsif & aksesibilitas */
+@media (max-width: 760px) {
+  .hero, .contact { grid-template-columns: 1fr; }
+  .hero { padding: 48px 5vw; }
+  .top nav { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

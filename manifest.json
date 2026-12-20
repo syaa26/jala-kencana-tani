@@ -1,0 +1,13 @@
+{
+  "name": "Admin Jala Kencana Tani",
+  "short_name": "Admin Tani",
+  "start_url": "admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7ee",
+  "theme_color": "#1d4a2a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
