@@ -1,6 +1,8 @@
 /* admin.js – Kelola produk, stok, dan promo lewat Firebase */
 
 let koleksi, produk = [], berhenti = null;
+let modePilih = false;
+const terpilih = new Set();
 
 if (!firebaseSiap()) {
   el("panelLogin").innerHTML = "<h2>Firebase belum diisi</h2><p>Isi FIREBASE_CONFIG di js/config.js (lihat PANDUAN-FIREBASE.md).</p>";
@@ -23,9 +25,12 @@ function tampilkanPanel(user) {
 }
 
 function renderDaftar() {
+  // buang pilihan untuk produk yang sudah tidak ada
+  terpilih.forEach((id) => { if (!produk.some((p) => p.id === id)) terpilih.delete(id); });
+
   el("daftar").innerHTML = produk.length ? produk.map((p) => `
     <article class="baris ${p.stok <= 0 ? "kosong" : ""}">
-      <div class="info"><span class="ico">${p.ikon || "📦"}</span>
+      <div class="info">${modePilih ? `<input type="checkbox" class="pilih" data-id="${p.id}" ${terpilih.has(p.id) ? "checked" : ""} aria-label="Pilih produk">` : ""}<span class="ico">${p.ikon || "📦"}</span>
         <div><b>${p.nama}</b>
           <small>${p.kategori} · ${formatRupiah(p.harga)}${p.hargaPromo ? ` · Promo ${formatRupiah(p.hargaPromo)}` : ""}</small></div></div>
       <div class="stok">
@@ -39,6 +44,8 @@ function renderDaftar() {
         <button class="chip" data-id="${p.id}" data-hapus>Hapus</button>
       </div>
     </article>`).join("") : "<p>Belum ada produk. Klik “Isi data contoh” atau “+ Produk baru”.</p>";
+
+  perbaruiBar();
 }
 
 function ubahStok(id, selisih) {
@@ -57,6 +64,7 @@ function bukaForm(id) {
   el("fStok").value = p.stok;
   el("fPromo").value = p.hargaPromo ?? "";
   el("fDeskripsi").value = p.deskripsi || "";
+  aturFotoForm(id ? p : null);
   el("dlg").showModal();
 }
 
@@ -86,7 +94,7 @@ function tampilPratinjau(src) {
   el("hapusFoto").hidden = !src;
 }
 
-/* Panggil setiap kali form dibuka: aturFotoForm(null) untuk produk baru, aturFotoForm(produk) untuk edit */
+/* Dipanggil setiap kali form dibuka: aturFotoForm(null) untuk produk baru, aturFotoForm(produk) untuk edit */
 function aturFotoForm(p) {
   fotoBaru = null;
   el("fFoto").value = "";
@@ -124,7 +132,7 @@ async function simpanProduk(e) {
     hargaPromo: promo ? Number(promo) : firebase.firestore.FieldValue.delete(),
   };
   if (fotoBaru !== null) {
-  data.foto = fotoBaru || firebase.firestore.FieldValue.delete();
+    data.foto = fotoBaru || firebase.firestore.FieldValue.delete();
   }
   try {
     await koleksi.doc(id || undefined).set(data, { merge: true });
@@ -141,6 +149,76 @@ async function isiDataContoh() {
   await batch.commit();
 }
 
+/* ===== Pilih beberapa produk lalu hapus sekaligus ===== */
+
+function perbaruiBar() {
+  const bar = el("barPilih");
+  if (!bar) return; // HTML bar belum dipasang
+  bar.hidden = !modePilih;
+  if (el("btnPilih")) el("btnPilih").hidden = modePilih;
+  el("infoPilih").textContent = terpilih.size + " dipilih";
+  el("hapusTerpilih").disabled = terpilih.size === 0;
+  el("hapusTerpilih").textContent = terpilih.size ? `Hapus (${terpilih.size})` : "Hapus";
+  document.body.classList.toggle("mode-pilih", modePilih);
+}
+
+function masukModePilih() {
+  modePilih = true;
+  terpilih.clear();
+  renderDaftar();
+}
+
+function keluarModePilih() {
+  modePilih = false;
+  terpilih.clear();
+  renderDaftar();
+}
+
+async function hapusPilihan() {
+  const ids = [...terpilih];
+  if (!ids.length) return;
+  if (!confirm(`Hapus ${ids.length} produk terpilih? Tindakan ini tidak bisa dibatalkan.`)) return;
+  el("hapusTerpilih").disabled = true;
+  try {
+    for (let i = 0; i < ids.length; i += 400) { // batas Firestore 500 operasi per batch
+      const batch = firebase.firestore().batch();
+      ids.slice(i, i + 400).forEach((id) => batch.delete(koleksi.doc(id)));
+      await batch.commit();
+    }
+    keluarModePilih();
+  } catch (err) {
+    alert("Gagal menghapus: " + err.message);
+    perbaruiBar();
+  }
+}
+
+function pasangKlik(id, fungsi) {
+  const elemen = el(id);
+  if (elemen) elemen.addEventListener("click", fungsi);
+}
+
+document.addEventListener("change", (e) => {
+  if (!e.target.classList.contains("pilih")) return;
+  const id = e.target.dataset.id;
+  if (e.target.checked) terpilih.add(id); else terpilih.delete(id);
+  perbaruiBar();
+});
+
+pasangKlik("btnPilih", masukModePilih);
+pasangKlik("batalPilih", keluarModePilih);
+pasangKlik("hapusTerpilih", hapusPilihan);
+pasangKlik("pilihSemua", () => {
+  const kotak = [...document.querySelectorAll(".pilih")];
+  const semuaSudah = kotak.length > 0 && kotak.every((c) => terpilih.has(c.dataset.id));
+  kotak.forEach((c) => {
+    c.checked = !semuaSudah;
+    if (c.checked) terpilih.add(c.dataset.id); else terpilih.delete(c.dataset.id);
+  });
+  perbaruiBar();
+});
+
+/* ===== Event lainnya ===== */
+
 el("formLogin").addEventListener("submit", async (e) => {
   e.preventDefault();
   try {
@@ -156,6 +234,18 @@ el("batalForm").addEventListener("click", () => el("dlg").close());
 el("formProduk").addEventListener("submit", simpanProduk);
 
 el("daftar").addEventListener("click", (e) => {
+  // saat mode pilih: ketuk di mana saja pada baris untuk mencentang / membatalkan centang
+  if (modePilih) {
+    const baris = e.target.closest(".baris");
+    if (baris && !e.target.closest("button") && !e.target.classList.contains("pilih")) {
+      const kotak = baris.querySelector(".pilih");
+      if (kotak) {
+        kotak.checked = !kotak.checked;
+        kotak.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+    return;
+  }
   const { id, stok, edit, hapus } = e.target.dataset;
   if (stok) ubahStok(id, Number(stok));
   if (edit !== undefined) bukaForm(id);
@@ -163,10 +253,13 @@ el("daftar").addEventListener("click", (e) => {
 });
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
-const inputSandi = document.getElementById("sandi"); // ganti dengan id input sandimu
+
+const inputSandi = document.getElementById("sandi");
 const tombolMata = document.getElementById("lihatSandi");
-tombolMata.addEventListener("click", () => {
-  const tampil = inputSandi.type === "password";
-  inputSandi.type = tampil ? "text" : "password";
-  tombolMata.textContent = tampil ? "🙈" : "👁";
-});
+if (inputSandi && tombolMata) {
+  tombolMata.addEventListener("click", () => {
+    const tampil = inputSandi.type === "password";
+    inputSandi.type = tampil ? "text" : "password";
+    tombolMata.textContent = tampil ? "🙈" : "👁";
+  });
+}
