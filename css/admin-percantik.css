@@ -1,0 +1,151 @@
+/* admin-percantik.css – lapisan tampilan tambahan untuk admin.html.
+   Hanya mengubah tampilan (warna, bayangan, animasi), tidak mengubah tata letak. */
+
+/* ---------- Daftar produk ---------- */
+.baris {
+  background: #fff;
+  border: 1px solid #e6e2cf;
+  border-radius: 16px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+.baris:hover {
+  transform: translateY(-2px);
+  border-color: #cfd8c3;
+  box-shadow: 0 10px 24px rgba(29, 74, 42, .12);
+}
+
+/* stok habis */
+.baris.kosong { background: #fff6f4; border-color: #f1c9c3; }
+.baris.kosong .stok strong { color: #b3261e; }
+
+/* ikon produk jadi "ubin" */
+.baris .ico {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: #fbf1d4;
+  font-size: 1.7rem;
+}
+
+.baris b { color: #1d4a2a; }
+.baris small { color: #6b705f; }
+
+/* tombol stok  − + +10 */
+.stok button {
+  min-width: 40px;
+  height: 40px;
+  border: 1px solid #dcd8c4;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: background .15s ease, transform .1s ease;
+}
+.stok button:hover { background: #f1efe0; }
+.stok button:active { transform: scale(.93); }
+.stok strong { min-width: 2.4ch; text-align: center; font-size: 1.15rem; }
+
+/* ---------- Tombol ---------- */
+.chip, .btn {
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease, filter .15s ease;
+}
+.chip:hover { background: #1d4a2a; color: #fff; transform: translateY(-1px); }
+.btn:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0, 0, 0, .16); }
+.chip:active, .btn:active { transform: scale(.96); }
+
+/* ---------- Mode pilih ---------- */
+.pilih { width: 26px; height: 26px; margin-right: 12px; accent-color: #1d4a2a; flex: none; cursor: pointer; }
+
+.baris:has(.pilih:checked) {
+  background: #eef6ea;
+  border-color: #1d4a2a;
+  box-shadow: 0 0 0 2px rgba(29, 74, 42, .22);
+}
+
+body.mode-pilih { padding-bottom: 110px; }
+body.mode-pilih .aksi-baris { opacity: .35; pointer-events: none; }
+
+.bar-pilih {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, .16);
+}
+.bar-pilih[hidden] { display: none; }
+.bar-pilih:not([hidden]) { animation: naikBar .25s ease; }
+.bar-pilih span { flex: 1; font-weight: 700; color: #1d4a2a; }
+.btn-bahaya { background: linear-gradient(#c8372d, #b3261e); color: #fff; }
+.bar-pilih .btn:disabled { opacity: .45; pointer-events: none; }
+
+/* ---------- Form produk (dialog) ---------- */
+dialog {
+  border: 0;
+  border-radius: 20px;
+  padding: 22px;
+  width: min(92vw, 520px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .28);
+}
+dialog[open] { animation: munculDialog .22s ease; }
+dialog::backdrop { background: rgba(15, 40, 24, .55); backdrop-filter: blur(3px); }
+
+dialog input:not([type="file"]):not([type="checkbox"]),
+dialog textarea,
+dialog select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #d9d5c2;
+  border-radius: 12px;
+  font: inherit;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+dialog input:focus,
+dialog textarea:focus,
+dialog select:focus {
+  outline: 0;
+  border-color: #1d4a2a;
+  box-shadow: 0 0 0 3px rgba(29, 74, 42, .15);
+}
+dialog #fPratinjau { border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, .15); }
+
+/* ---------- Keadaan kosong & login ---------- */
+#daftar > p {
+  text-align: center;
+  padding: 40px 16px;
+  color: #6b705f;
+  background: #fff;
+  border: 1px dashed #cfd8c3;
+  border-radius: 16px;
+}
+#panelLogin { animation: munculDialog .35s ease; }
+
+/* ---------- Animasi ---------- */
+@keyframes naikBar {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+@keyframes munculDialog {
+  from { transform: translateY(10px) scale(.98); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baris, .chip, .btn, .stok button, dialog[open], .bar-pilih, #panelLogin {
+    animation: none !important;
+    transition: none !important;
+  }
+}
