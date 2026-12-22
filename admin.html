@@ -10,7 +10,6 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/admin.css">
-<link rel="stylesheet" href="css/admin-percantik.css">
 </head>
 <body class="admin">
 <header class="top">
@@ -19,8 +18,8 @@
 </header>
 <main>
   <section id="panelLogin" class="kartu">
-    <img src="icons/logo-admin.svg" alt="Logo Jala kencana Tani" class="logo-login">
-    <h2 class="judul-login-admin" style="text-align:center">Masuk admin</h2>
+    <img src="icons/logo-admin.svg" alt="Logo Jala Kencana Tani" class="logo-login">
+    <h2 class="judul-login-admin">Masuk admin</h2>
     <form id="formLogin">
       <label for="email">Email</label><input id="email" type="email" required autocomplete="username">
       <label for="sandi">Kata sandi</label>
@@ -42,6 +41,14 @@
     <div id="daftar"></div>
   </section>
 </main>
+
+<!-- Bar pilih-hapus: HARUS di luar <dialog> -->
+<div class="bar-pilih" id="barPilih" hidden>
+  <span id="infoPilih">0 dipilih</span>
+  <button class="chip" type="button" id="pilihSemua">Pilih semua</button>
+  <button class="btn btn-bahaya" type="button" id="hapusTerpilih" disabled>Hapus</button>
+  <button class="chip" type="button" id="batalPilih">Batal</button>
+</div>
 
 <dialog id="dlg">
   <form id="formProduk" method="dialog">
@@ -66,12 +73,6 @@
     <div class="aksi" style="margin-top:16px">
       <button class="btn" type="submit">Simpan</button>
       <button class="chip" type="button" id="batalForm">Batal</button>
-    </div>
-    <div class="bar-pilih" id="barPilih" hidden>
-      <span id="infoPilih">0 dipilih</span>
-      <button class="chip" type="button" id="pilihSemua" disabled>Pilih semua</button>
-      <button class="btn btn-bahaya" type="button" id="hapusTerpilih">Hapus</button>
-      <button class="chip" type="button" id="batalPilih">Batal</button>
     </div>
   </form>
 </dialog>

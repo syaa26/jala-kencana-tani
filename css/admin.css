@@ -1,34 +1,146 @@
 /* admin.css – Tampilan halaman admin (melengkapi style.css) */
-body.admin main { max-width: 900px; margin: auto; padding: 24px 5vw 60px; }
-.kartu { max-width: 420px; margin: 30px auto; padding: 24px; background: var(--putih); border: 1px solid var(--garis); border-radius: 12px; }
-form label { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 700; }
-form input, form textarea { margin-top: 4px; }
-.galat { min-height: 1.4em; color: #b3261e; }
-.aksi { display: flex; gap: 10px; margin-bottom: 16px; }
-.judul-login-admin {
-  text-align: center;
-}
 
+/* atribut hidden harus selalu menang di halaman admin */
+body.admin [hidden] { display: none !important; }
+
+/* ===== Dasar halaman ===== */
+body.admin {
+  background: #f6f4ea linear-gradient(180deg, #e6efdc 0, #f6f4ea 320px) no-repeat;
+}
+body.admin main { max-width: 900px; margin: auto; padding: 24px 5vw 60px; }
+body.admin .top { position: sticky; top: 0; z-index: 30; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18); }
+body.admin .brand { font-weight: 800; letter-spacing: 0.3px; }
+
+/* ===== Tombol ===== */
+.chip, .btn {
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.15s, filter 0.15s;
+}
+.chip:hover:not(:disabled) { background: #e9f1e2; transform: translateY(-1px); }
+.btn:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16); }
+.chip:active:not(:disabled), .btn:active:not(:disabled) { transform: scale(0.96); }
+
+/* ===== Kartu login ===== */
+.kartu {
+  max-width: 420px; margin: 30px auto; padding: 28px 24px;
+  background: var(--putih); border: 1px solid var(--garis); border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(29, 74, 42, 0.12);
+  animation: muncul 0.35s ease;
+}
+.logo-login {
+  display: block; width: 84px; height: 84px; margin: 0 auto 10px;
+  filter: drop-shadow(0 6px 10px rgba(29, 74, 42, 0.25));
+}
+.judul-login-admin { margin: 0 0 8px; text-align: center; color: #1d4a2a; }
+
+form label { display: block; margin-top: 10px; font-size: 0.9rem; font-weight: 700; }
+form input, form textarea { margin-top: 4px; border-radius: 12px; transition: border-color 0.2s, box-shadow 0.2s; }
+form input:focus, form textarea:focus {
+  outline: 0; border-color: #1d4a2a; box-shadow: 0 0 0 3px rgba(29, 74, 42, 0.16);
+}
+.galat { min-height: 1.4em; color: #b3261e; }
+
+/* kolom sandi + ikon mata */
+.kolom-sandi { position: relative; }
+.kolom-sandi input { width: 100%; box-sizing: border-box; padding-right: 48px; }
+.kolom-sandi button {
+  position: absolute; right: 6px; top: calc(50% + 2px); transform: translateY(-50%);
+  width: 38px; height: 38px; border: 0; border-radius: 10px;
+  background: none; font-size: 1.2rem; cursor: pointer; transition: background 0.15s;
+}
+.kolom-sandi button:hover { background: #eef3e6; }
+
+/* ===== Baris tombol atas ===== */
+.aksi { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+
+/* ===== Daftar produk ===== */
 .baris {
   display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center;
-  margin-bottom: 10px; padding: 12px 16px; background: var(--putih);
-  border: 1px solid var(--garis); border-radius: 10px; transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 12px; padding: 14px 16px; background: var(--putih);
+  border: 1px solid var(--garis); border-radius: 16px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
 }
-.baris:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(29, 74, 42, 0.12); }
-.baris.kosong { background: #fdeceb; }
-.info { display: flex; align-items: center; gap: 12px; }
-.info small { display: block; color: var(--teks-redup); }
-.ico { font-size: 1.8rem; }
-.stok, .aksi-baris { display: flex; align-items: center; gap: 6px; }
-.stok button { min-width: 36px; height: 36px; font-weight: 700; background: var(--putih); border: 1px solid var(--garis); border-radius: 8px; cursor: pointer; transition: background 0.2s, transform 0.2s; }
-.stok button:hover { background: var(--emas); transform: translateY(-2px); }
-.stok strong { min-width: 30px; text-align: center; }
+.baris:hover { transform: translateY(-2px); border-color: #cfd8c3; box-shadow: 0 12px 26px rgba(29, 74, 42, 0.13); }
+.baris.kosong { background: #fff3f1; border-color: #f1c9c3; }
+.baris.kosong .stok strong { color: #b3261e; }
 
-dialog { width: min(460px, 92vw); padding: 24px; border: 0; border-radius: 12px; }
-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+.info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.info b { color: #1d4a2a; }
+.info small { display: block; margin-top: 2px; color: var(--teks-redup); }
+.ico {
+  flex: none; display: grid; place-items: center; overflow: hidden;
+  width: 52px; height: 52px; border-radius: 14px; background: #fbf1d4; font-size: 1.7rem;
+}
+.ico img { width: 100%; height: 100%; object-fit: cover; }
+
+/* stok: − 50 + +10 */
+.stok, .aksi-baris { display: flex; align-items: center; gap: 6px; }
+.stok { padding: 4px; background: #f4f1e3; border-radius: 14px; }
+.stok button {
+  min-width: 38px; height: 38px; font-weight: 700; background: var(--putih);
+  border: 1px solid var(--garis); border-radius: 11px; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.stok button:hover { background: var(--emas); transform: translateY(-2px); }
+.stok button:active { transform: scale(0.93); }
+.stok strong { min-width: 34px; text-align: center; font-size: 1.1rem; }
+
+/* tombol Hapus per baris berwarna merah */
+.aksi-baris .chip[data-hapus] { color: #b3261e; border-color: #e8b9b4; }
+.aksi-baris .chip[data-hapus]:hover:not(:disabled) { background: #b3261e; border-color: #b3261e; color: #fff; }
+
+#daftar > p {
+  padding: 40px 16px; text-align: center; color: var(--teks-redup);
+  background: var(--putih); border: 1px dashed #cfd8c3; border-radius: 16px;
+}
+
+/* ===== Mode pilih beberapa ===== */
+.pilih { flex: none; width: 26px; height: 26px; margin: 0 2px 0 0; accent-color: #1d4a2a; cursor: pointer; }
+.baris:has(.pilih:checked) {
+  background: #eef6ea; border-color: #1d4a2a; box-shadow: 0 0 0 2px rgba(29, 74, 42, 0.22);
+}
+body.mode-pilih { padding-bottom: 110px; }
+body.mode-pilih .aksi-baris { opacity: 0.35; pointer-events: none; }
+
+.bar-pilih {
+  position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 60; margin: 0 auto; max-width: 560px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--garis); border-radius: 20px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+  animation: naikBar 0.25s ease;
+}
+.bar-pilih span { flex: 1; min-width: 90px; font-weight: 800; color: #1d4a2a; }
+.btn-bahaya { background: linear-gradient(#c8372d, #b3261e); color: #fff; border-color: transparent; }
+.bar-pilih .btn:disabled, .bar-pilih .chip:disabled { opacity: 0.45; pointer-events: none; }
+
+/* ===== Form produk (dialog) ===== */
+dialog {
+  width: min(460px, 92vw); max-height: 90vh; overflow: auto; padding: 24px;
+  border: 0; border-radius: 20px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.3);
+}
+dialog[open] { animation: muncul 0.22s ease; }
+dialog::backdrop { background: rgba(15, 40, 24, 0.55); backdrop-filter: blur(3px); }
+dialog h3 { margin: 0 0 4px; color: #1d4a2a; font-size: 1.25rem; }
 .dua { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.foto-wrap { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.foto-wrap img {
+  width: 96px; height: 96px; object-fit: cover; border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
 @media (max-width: 640px) { .baris { grid-template-columns: 1fr; } }
-body.mode-pilih .aksi-baris {
-  opacity: .35;
-  pointer-events: none;
+
+/* ===== Animasi ===== */
+@keyframes muncul {
+  from { transform: translateY(10px) scale(0.98); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes naikBar {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kartu, dialog[open], .bar-pilih { animation: none !important; }
+  .baris, .chip, .btn, .stok button { transition: none !important; }
 }
