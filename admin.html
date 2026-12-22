@@ -4,45 +4,67 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin – Jala Kencana Tani</title>
-<meta name="theme-color" content="#1d4a2a">
+<meta name="theme-color" content="#10301f">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body class="admin">
-<header class="top">
-  <span class="brand">Admin Toko</span>
-  <button class="chip" id="keluar" hidden>Keluar</button>
-</header>
 <main>
   <section id="panelLogin" class="kartu">
-    <img src="icons/logo-admin.svg" alt="Logo Jala Kencana Tani" class="logo-login">
-    <h2 class="judul-login-admin">Masuk admin</h2>
-    <form id="formLogin">
-      <label for="email">Email</label><input id="email" type="email" required autocomplete="username">
-      <label for="sandi">Kata sandi</label>
-      <div class="kolom-sandi">
-        <input id="sandi" type="password" required autocomplete="current-password">
-        <button type="button" id="lihatSandi" aria-label="Lihat kata sandi">👁</button>
-      </div>
-      <p id="pesanLogin" class="galat"></p>
-      <button class="btn full" type="submit">Masuk</button>
-    </form>
+    <div class="login-form">
+      <img src="icons/logo-admin.svg" alt="" class="logo-login">
+      <h2 class="judul-login-admin">Masuk admin</h2>
+      <p>Kelola stok, harga, dan promo toko.</p>
+      <form id="formLogin">
+        <label for="email">Email</label><input id="email" type="email" required autocomplete="username">
+        <label for="sandi">Kata sandi</label>
+        <div class="kolom-sandi">
+          <input id="sandi" type="password" required autocomplete="current-password">
+          <button type="button" id="lihatSandi" aria-label="Lihat kata sandi">👁</button>
+        </div>
+        <p id="pesanLogin" class="galat"></p>
+        <button class="btn full" type="submit">Masuk</button>
+      </form>
+    </div>
+    <div class="login-info">
+      <h3>Jala Kencana Tani</h3>
+      <ul>
+        <li><b>🌾 Produk</b>Tambah dan ubah barang</li>
+        <li><b>📦 Stok</b>Pantau yang hampir habis</li>
+        <li><b>🏷️ Promo</b>Atur harga promo</li>
+        <li><b>⚡ Langsung</b>Situs ikut berubah</li>
+      </ul>
+    </div>
   </section>
 
   <section id="panelAdmin" hidden>
-    <div class="aksi">
-      <button class="btn" id="btnTambah">+ Produk baru</button>
-      <button class="chip" type="button" id="btnPilih">Pilih beberapa</button>
-      <button class="chip" id="btnContoh">Isi data contoh</button>
+    <nav class="samping">
+      <span class="merek"><img src="icons/icon-192.png" alt="">Jala Kencana Tani</span>
+      <a href="#ringkasan">📊 Dashboard</a>
+      <a href="#produkku">📦 Produk</a>
+      <a href="index.html">🏪 Lihat toko</a>
+      <button type="button" id="keluar" hidden>Keluar</button>
+    </nav>
+    <div class="isi">
+      <div class="sapa" id="ringkasan">
+        <div><h1>Halo, Admin</h1><span id="emailAdmin"></span></div>
+        <button class="btn" id="btnTambah">+ Produk baru</button>
+      </div>
+      <div class="kpi" id="kpi"></div>
+      <h2 id="produkku">Produk</h2>
+      <div class="aksi">
+        <button class="chip" type="button" id="btnPilih">Pilih beberapa</button>
+        <button class="chip" type="button" id="btnContoh">Isi data contoh</button>
+      </div>
+      <div id="daftar"></div>
     </div>
-    <div id="daftar"></div>
   </section>
 </main>
 
-<!-- Bar pilih-hapus: HARUS di luar <dialog> -->
 <div class="bar-pilih" id="barPilih" hidden>
   <span id="infoPilih">0 dipilih</span>
   <button class="chip" type="button" id="pilihSemua">Pilih semua</button>
@@ -63,20 +85,18 @@
     </div>
     <label for="fPromo">Harga promo (kosongkan jika tidak promo)</label><input id="fPromo" type="number" min="0">
     <label for="fDeskripsi">Deskripsi</label><textarea id="fDeskripsi" rows="2"></textarea>
-    <label for="fFoto">Foto produk (dari galeri)</label>
-    <input id="fFoto" type="file" accept="image/*">
+    <label for="fFoto">Foto produk (dari galeri)</label><input id="fFoto" type="file" accept="image/*">
     <div class="foto-wrap">
       <img id="fPratinjau" alt="Pratinjau foto" hidden>
       <button class="chip" type="button" id="hapusFoto" hidden>Hapus foto</button>
     </div>
     <datalist id="daftarKategori"><option>Pupuk<option>Obat Sawah<option>Benih<option>Alat Tani</datalist>
-    </form>
-  </dialog>
-  <div class="aksi" style="margin-top:16px">
-    <button class="btn" type="submit">Simpan</button>
-    <button class="chip" type="button" id="batalForm">Batal</button>
-  </div>
-
+    <div class="aksi" style="margin-top:16px">
+      <button class="btn" type="submit">Simpan</button>
+      <button class="chip" type="button" id="batalForm">Batal</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -85,5 +105,6 @@
 <script src="js/utils.js"></script>
 <script src="js/database.js"></script>
 <script src="js/admin.js"></script>
+<script src="js/dashboard.js"></script>
 </body>
 </html>
