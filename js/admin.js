@@ -16,6 +16,12 @@ function tampilkanPanel(user) {
   el("panelLogin").hidden = !!user;
   el("panelAdmin").hidden = !user;
   el("keluar").hidden = !user;
+  if (!user) {
+    modePilih = false;
+    terpilih.clear();
+    perbaruiBar();
+    if (el("dlg").open) el("dlg").close();
+  }
   if (berhenti) { berhenti(); berhenti = null; }
   if (!user) return;
   berhenti = koleksi.orderBy("nama").onSnapshot(
